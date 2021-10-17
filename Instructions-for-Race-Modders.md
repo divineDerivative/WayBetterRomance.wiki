@@ -14,11 +14,9 @@ Custom percentages for distribution of sexuality traits. These must add up to 10
 ```
 
 ## Casual sex settings
-Set whether your race cares about cheating, if they'll participate in hookups at all, the rate of hookups and cross species lovin'.
-Hookup rate and alien love chance are available as mod settings, so if you don't use those the user's settings will apply.
-Otherwise the default value shown below will be used.
-Hookup triggers is for the regular casual hookups. Ordered hookup triggers are used for ordering pawns to initiate a hookup.
-These triggers are not fully implemented yet.
+Set whether your race cares about cheating, if they'll participate in hookups at all, the rate of hookups and cross species lovin'. Hookup rate and alien love chance are available as mod settings, so if you don't use those the user's settings will apply. Otherwise the default value shown below will be used. Hookup rate can go up to 1000, alien love chance goes up to 100.
+
+Hookup triggers is for the regular casual hookups. Ordered hookup triggers are used for ordering pawns to initiate a hookup. These triggers are not fully implemented yet.
 
 ```xml
   <li Class="BetterRomance.CasualSexSettings">
@@ -56,10 +54,15 @@ When calculating lovin' mtb, for instance, it will never happen at min age - 2, 
 ## Relation settings
 Set whether spouses or children are allowed. There's also settings for childbearing ages for each gender, which is mostly used in the random generation of parent/child relations. Max children desired is the number after which a female will never get a random new child. Does not effect births at all, if a pregnancy mod is used. Minimum opinion for romance attempts is also in this section.
 
+The various pawnkind tags should only be used if childrenAllowed is false. It is used to provide a different pawnkind when generating parents. Do not use all three, only provide global, or male and female.
+
 ```xml
   <li Class="BetterRomance.RelationSettings">
     <spousesAllowed>True</spousesAllowed>
     <childrenAllowed>True</childrenAllowed>
+    <pawnKindForParentGlobal></pawnKindForParentGlobal>
+    <pawnKindForParentFemale></pawnKindForParentFemale>
+    <pawnKindForParentMale></pawnKindForParentMale>
     <minFemaleAgeToHaveChildren>16</minFemaleAgeToHaveChildren>
     <maxFemaleAgeToHaveChildren>45</maxFemaleAgeToHaveChildren>
     <usualFemaleAgeToHaveChildren>27</usualFemaleAgeToHaveChildren>
@@ -67,8 +70,13 @@ Set whether spouses or children are allowed. There's also settings for childbear
     <maxMaleAgeToHaveChildren>50</maxMaleAgeToHaveChildren>
     <usualMaleAgeToHaveChildren>30</usualMaleAgeToHaveChildren>
     <maxChildrenDesired>3</maxChildrenDesired>
+    <minOpinionRomance>5</minOpinionRomance>
   </li>
 ```
+
+Notes on spouse/child allowed usage:
+
+HAR allows you to set relation chance modifiers for certain relations, but it only patches the generation chance. For children and spouses specifically, there are places the base game will generate those relations without checking generation chances, so HAR's patches do nothing to prevent them. So, if you have a race or pawnkind that should never have spouses or children, simply add the appropriate def mod extension and Another Romance Mod will patch those edge cases. Additionally, certain places where vanilla looks for a spouse relation, like trying to find another parent for a generated child, are patched to look at other love relations if spouses are not allowed.
 
 ## Love relations
 These settings go on a PawnRelationDef instead of a race/pawnkind and are really only useful if you have race specific relations. Set isLoveRelation to true if you want the relation to be considered a love relation. This will automatically make pawns in those relations want to sleep in the same bed, be eligible for breakups, and care about who the other is having sex with, ideo and settings permitting.
@@ -87,3 +95,134 @@ If there is an ex version of this relation, include the defName. If none is prov
 
 ## Important note!
 If a pawn has settings on both its race and its pawnkind, settings left blank on the pawnkind WILL NOT default to the race settings; the regular default value will be used. So you'll have to make sure any settings on the race that you want to be used are also present on the pawnkind.
+
+## Example
+
+This is the patch I use to add settings to my race if Way Better Romance is installed. You see can in the RegularSexSettings section how I provided the full set for the queen pawnkinds, even though some of the settings are the same as the race above. At the very end, you can see that I have settings to make them almost all bisexual, but if Way Better Romance is not found, I just put the bisexual trait on everyone.
+
+```xml
+<Patch>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Way Better Romance</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class ="PatchOperationAddModExtension">
+          <xpath>Defs/AlienRace.ThingDef_AlienRace[@Name="TWR_RaceBase"]</xpath>
+          <value>
+            <li Class="BetterRomance.CasualSexSettings">
+              <caresAboutCheating>False</caresAboutCheating>
+              <willDoHookup>True</willDoHookup>
+            </li>
+          </value>
+        </li>
+        <li Class="PatchOperationAddModExtension">
+          <xpath>Defs/AlienRace.ThingDef_AlienRace[@Name="TWR_RaceBase"]</xpath>
+          <value>
+            <li Class="BetterRomance.RegularSexSettings">
+              <minAgeForSex>20</minAgeForSex>
+              <maxAgeForSex>110</maxAgeForSex>
+              <maxAgeGap>60</maxAgeGap>
+              <declineAtAge>60</declineAtAge>
+            </li>
+          </value>
+        </li>
+        <li Class="PatchOperationAddModExtension">
+          <xpath>Defs/PawnKindDef[@Name="TWR_QueenBase" or defName="TWR_PlayerQueen"]</xpath>
+          <value>
+            <li Class="BetterRomance.RegularSexSettings">
+              <minAgeForSex>20</minAgeForSex>
+              <maxAgeForSex>110</maxAgeForSex>
+              <maxAgeGap>80</maxAgeGap>
+              <declineAtAge>80</declineAtAge>
+            </li>
+          </value>
+        </li>
+        <li Class="PatchOperationAddModExtension">
+          <xpath>Defs/AlienRace.ThingDef_AlienRace[@Name="TWR_RaceBase"]</xpath>
+          <value>
+            <li Class="BetterRomance.RelationSettings">
+              <maxFemaleAgeToHaveChildren>100</maxFemaleAgeToHaveChildren>
+              <maxMaleAgeToHaveChildren>100</maxMaleAgeToHaveChildren>
+              <spousesAllowed>False</spousesAllowed>
+              <minFemaleAgeToHaveChildren>25</minFemaleAgeToHaveChildren>
+              <usualFemaleAgeToHaveChildren>35</usualFemaleAgeToHaveChildren>
+              <minMaleAgeToHaveChildren>25</minMaleAgeToHaveChildren>
+              <usualMaleAgeToHaveChildren>35</usualMaleAgeToHaveChildren>
+              <chanceForChildToHaveNameOfAnyParent>0.99</chanceForChildToHaveNameOfAnyParent>
+              <maxChildrenDesired>15</maxChildrenDesired>
+            </li>
+          </value>
+        </li>
+        <li Class="PatchOperationAddModExtension">
+          <xpath>Defs/PawnKindDef[@Name="TWR_QueenBase" or defName="TWR_PlayerQueen"]</xpath>
+          <value>
+            <li Class="BetterRomance.RelationSettings">
+              <maxFemaleAgeToHaveChildren>150</maxFemaleAgeToHaveChildren>
+              <maxMaleAgeToHaveChildren>150</maxMaleAgeToHaveChildren>
+              <spousesAllowed>False</spousesAllowed>
+              <minFemaleAgeToHaveChildren>25</minFemaleAgeToHaveChildren>
+              <usualFemaleAgeToHaveChildren>35</usualFemaleAgeToHaveChildren>
+              <minMaleAgeToHaveChildren>25</minMaleAgeToHaveChildren>
+              <usualMaleAgeToHaveChildren>35</usualMaleAgeToHaveChildren>
+              <chanceForChildToHaveNameOfAnyParent>0.99</chanceForChildToHaveNameOfAnyParent>
+              <maxChildrenDesired>15</maxChildrenDesired>
+            </li>
+          </value>
+        </li>
+        <li Class="PatchOperationAddModExtension">
+          <xpath>Defs/PawnKindDef[defName="TWR_NPCWarrior" or defName="TWR_PlayerWarrior"]</xpath>
+          <value>
+            <li Class="BetterRomance.RelationSettings">
+              <childrenAllowed>False</childrenAllowed>
+              <pawnKindForParentFemale>TWR_NPCQueen</pawnKindForParentFemale>
+              <pawnKindForParentMale>TWR_NPCConsort</pawnKindForParentMale>
+              <maxFemaleAgeToHaveChildren>100</maxFemaleAgeToHaveChildren>
+              <maxMaleAgeToHaveChildren>100</maxMaleAgeToHaveChildren>
+              <spousesAllowed>False</spousesAllowed>
+              <minFemaleAgeToHaveChildren>25</minFemaleAgeToHaveChildren>
+              <usualFemaleAgeToHaveChildren>35</usualFemaleAgeToHaveChildren>
+              <minMaleAgeToHaveChildren>25</minMaleAgeToHaveChildren>
+              <usualMaleAgeToHaveChildren>35</usualMaleAgeToHaveChildren>
+              <chanceForChildToHaveNameOfAnyParent>0.99</chanceForChildToHaveNameOfAnyParent>
+              <maxChildrenDesired>15</maxChildrenDesired>
+            </li>
+          </value>
+        </li>
+        <li Class="PatchOperationAddModExtension">
+          <xpath>Defs/PawnRelationDef[defName="RelationConsort"]</xpath>
+          <value>
+            <li Class="BetterRomance.LoveRelations">
+              <isLoveRelation>True</isLoveRelation>
+              <shouldBreakForNewLover>False</shouldBreakForNewLover>
+              <exLoveRelation>RelationExConsort</exLoveRelation>
+            </li>
+          </value>
+        </li>
+
+        <li Class="PatchOperationAddModExtension">
+          <xpath>Defs/AlienRace.ThingDef_AlienRace[@Name="TWR_RaceBase"]</xpath>
+          <value>
+            <li Class="BetterRomance.SexualityChances">
+              <asexualChance>2</asexualChance>
+              <bisexualChance>92</bisexualChance>
+              <gayChance>3</gayChance>
+              <straightChance>3</straightChance>
+            </li>
+          </value>
+        </li>
+      </operations>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/AlienRace.ThingDef_AlienRace[@Name="TWR_RaceBase"]/alienRace/generalSettings/forcedRaceTraitEntries</xpath>
+      <value>
+        <li>
+          <defName>Bisexual</defName>
+        </li>
+      </value>
+    </nomatch>
+  </Operation>
+
+</Patch>
+```
