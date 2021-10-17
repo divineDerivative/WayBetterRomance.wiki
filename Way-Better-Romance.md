@@ -1,5 +1,3 @@
-# Way Better Romance
-
 Various tweaks and additions related to romance.
 
 * Assigns all pawns a sexuality trait, gay, straight, bisexual, or asexual.
