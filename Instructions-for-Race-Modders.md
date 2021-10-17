@@ -148,7 +148,6 @@ This is the patch I use to add settings to my race if Way Better Romance is inst
               <usualFemaleAgeToHaveChildren>35</usualFemaleAgeToHaveChildren>
               <minMaleAgeToHaveChildren>25</minMaleAgeToHaveChildren>
               <usualMaleAgeToHaveChildren>35</usualMaleAgeToHaveChildren>
-              <chanceForChildToHaveNameOfAnyParent>0.99</chanceForChildToHaveNameOfAnyParent>
               <maxChildrenDesired>15</maxChildrenDesired>
             </li>
           </value>
@@ -164,7 +163,6 @@ This is the patch I use to add settings to my race if Way Better Romance is inst
               <usualFemaleAgeToHaveChildren>35</usualFemaleAgeToHaveChildren>
               <minMaleAgeToHaveChildren>25</minMaleAgeToHaveChildren>
               <usualMaleAgeToHaveChildren>35</usualMaleAgeToHaveChildren>
-              <chanceForChildToHaveNameOfAnyParent>0.99</chanceForChildToHaveNameOfAnyParent>
               <maxChildrenDesired>15</maxChildrenDesired>
             </li>
           </value>
@@ -183,7 +181,6 @@ This is the patch I use to add settings to my race if Way Better Romance is inst
               <usualFemaleAgeToHaveChildren>35</usualFemaleAgeToHaveChildren>
               <minMaleAgeToHaveChildren>25</minMaleAgeToHaveChildren>
               <usualMaleAgeToHaveChildren>35</usualMaleAgeToHaveChildren>
-              <chanceForChildToHaveNameOfAnyParent>0.99</chanceForChildToHaveNameOfAnyParent>
               <maxChildrenDesired>15</maxChildrenDesired>
             </li>
           </value>
