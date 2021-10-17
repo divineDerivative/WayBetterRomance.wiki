@@ -10,7 +10,7 @@ Various tweaks and additions related to romance.
 
 You might think this sounds very similar to Rainbeau's Rational Romance, and that's because it is! I started with one of Mlie's reuploads and then went over every line of code, making adjustments and comparing things to current vanilla code. A lot of code has been completely redone. Then I added a robust set of def mod extensions that other modders can use to control how their content interacts with Way Better Romance, along with a bunch of new Harmony Patches to apply those settings. Mostly intended for race mods that use the Humanoid Alien Races Framework, all settings can also be added to pawnkinds and HAR is not required for this mod to work. Please check out the wiki on github for instructions on using these features.
 
-## Minor Changes from Rational Romance:
+## Minor Changes from Rational Romance
 * Cleaned up patches.
 * Adjusted mood/opinion stacking for lovin' memory.
 * Sexuality will not be assigned until after HAR has generated traits.
@@ -30,7 +30,7 @@ You might think this sounds very similar to Rainbeau's Rational Romance, and tha
 * Made it more likely for underage pawns to be attracted to other underage pawns. (In human terms, this is 14-21)
 * Pawns will no longer ask the same pawn for a hookup multiple times in a row. If a pawn says no, they cannot ask that person again for about a day.
 
-## Minor Changes from Vanilla:
+## Minor Changes from Vanilla
 * Default minimum age for pawns to generate as lovers changed from 14 to 16.
 * Changed default age for sex drive to start declining from 25 to 30.
 * Made age gap factor in relation generation chance more forgiving.
@@ -38,10 +38,10 @@ You might think this sounds very similar to Rainbeau's Rational Romance, and tha
 * Some places that just grabbed the first love partner have been changed to grab the most liked partner, where that makes sense.
 * Removed a calculation that seemed designed to keep humans under age 18 from having lovers. With changes mentioned above, young pawns should only be considering other young pawns, so I don't think this additional check is necessary anymore.
 
-## Major Changes:
+## Major Changes
 * Added def mod extensions so race authors can define their own sexuality settings per race; if not defined user settings apply.
 * Def mod extension added to disallow hookups and to disregard cheating considerations. Can also set hookup rate and alien love chance. (Make sure you disable the cheating thoughts with HAR as well!)
-* Def mod extension added to define age related sex preferences; min/max age for sex, max age gap, etc.
+* Def mod extension added to define age related lovin' preferences; min/max age for lovin', max age gap, etc.
 * Extensions can also be added to a pawnkind, which will override settings from the race.
 * Most hard coded calculations related to age have been redone to use race/pawnkind settings, if those are present. If you find any I've missed please let me know.
 * Adult age calculations now look for a life stage either called "HumanlikeAdult" or with "adult" in the defName. This will mostly only be noticeable when trying to put a pawn in a biosculpter for age reversal. Vanilla calculation just looks at the minimum age for the last life stage in the list, so races that define elder life stages are unable to use age reversal until they're old.
@@ -50,9 +50,10 @@ You might think this sounds very similar to Rainbeau's Rational Romance, and tha
 * Took out the polyamorous trait from Rational Romance. This functionality is currently provided by ideoligions, and trying to get that to work with the trait is proving to be too cumbersome. I may add it back later but will start from scratch and not use Rational Romance as a base for that.
 * Removed the gender variations based on culture from Rational Romance. I think the implementation is at odds with the current state of the game.
 * I'll probably add a similar feature later, but I have to think about how to handle it.
-* Asexual pawns have a 'rating' to determine how sex repulsed they are. It's a random number from 0-1 that uses the pawn's ID number as a seed, so their rating will always be the same. Pawns with a rating below 0.2 will never agree to sex and will only accept marriage proposals from another asexual pawn. With a rating between 0.2 and 0.5, they will only agree to sex with existing partners. Pawns with a rating above 0.5 can accept hookups from anyone, but their chance of accepting scales with the rating. If an asexual pawn does any lovin' their thoughts about it scale to their rating, and can be negative. Asexual pawns will still never initiate lovin' no matter their rating.
+* Asexual pawns have a 'rating' to determine how sex repulsed they are. It's a random number from 0-1 that uses the pawn's ID number as a seed, so their rating will always be the same. Pawns with a rating below 0.2 will never agree to lovin' and will only accept marriage proposals from another asexual pawn. With a rating between 0.2 and 0.5, they will only agree to lovin' with existing partners. Pawns with a rating above 0.5 can accept hookups from anyone, but their chance of accepting scales with the rating. If an asexual pawn does any lovin' their thoughts about it scale to their rating, and can be negative. Asexual pawns will still never initiate lovin' no matter their rating.
 
-## Planned Features:
+## Planned Features
 * Currently asexual pawns default to biromantic behavior. I have plans to change this at a later date.
 * Ordered hookups. Whether for breeding or recreation, the ability to directly order pawns to do lovin' will be added later. There will be various conditions that can be set via extensions to determine if a pawn is eligible for an ordered hookup.
 * Functionality for long distance relationships. When a caravan randomly contains a lover or spouse that your colonist didn't tell you about until they showed up, there should be some way to either ask them to join the colony, or use the comms console to communicate and continue the relationship.
+* Might add a way for users to overwrite a race's settings, or at the very least view them somehow.
