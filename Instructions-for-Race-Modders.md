@@ -1,5 +1,3 @@
-# Instructions for Race Modders
-
 There are a few sets of mod extensions that can be used to customize how your race interacts with the various features of this mod. I will list them here how they should appear in your xml, with the default values. You can simply not include a tag if you want the default value. If there's not a default value shown below, then that setting is not used without being set explicitly.
 
 ## Sexuality chances
