@@ -1,6 +1,6 @@
 For any of the prefix Harmony patches, you can write your own version and choose whether yours or mine is used. Especially for age related changes, I would recommend that you include your own so your race will behave correctly age wise even if Way Better Romance is not installed.
 
-If you're fine with my calculations, add `[HarmonyAfter(new string[] { "rimworld.divineDerivative.romance" })]` before your patch, and make sure it returns true if it doesn't apply to your race. This will cause your patch to never run if Another Romance Mod is installed, and if its not, it won't interfere with other race's patches.
+If you're fine with my calculations, add `[HarmonyAfter(new string[] { "rimworld.divineDerivative.romance" })]` before your patch, and make sure it returns true if it doesn't apply to your race. This will cause your patch to never run if Way Better Romance is installed, and if its not, it won't interfere with other race's patches.
 
 If you want to do your own calculations, add `[HarmonyBefore(new string[] { "rimworld.divineDerivative.romance" })]` before your patch, and again make sure it returns true if it doesn't apply to your race.
 
