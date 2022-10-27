@@ -1,23 +1,21 @@
-Various tweaks and additions related to romance.
+Romance overhaul with support for alien race mods.
 
 * Assigns all pawns a sexuality trait, gay, straight, bisexual, or asexual.
 * Adds faithful and philanderer traits.
 * Adds 'romantic fun' as a joy type: pawns will seek out casual hookups for recreation.
-* Adds dates as an option for 'social' joy type: pawns will ask others out on dates for recreation.
+* Adds dates and hangouts as an option for 'social' joy type: pawns will ask others out on dates or hang outs for recreation.
 * Changes some vanilla calculations to be a little more progressive. Gay people can be parents too!
-* Mod settings allow you to change the distribution of sexuality traits, rate of hookups and dates, and rate of cross species lovin'.
+Mod settings allow you to change the distribution of sexuality traits, rate of hookups and dates, rate of cross species lovin', and chance of cheating.
 * A whole bunch of def mod extensions for race modders to use to further customize their race.
 
 You might think this sounds very similar to Rainbeau's Rational Romance, and that's because it is! I started with one of Mlie's reuploads and then went over every line of code, making adjustments and comparing things to current vanilla code. A lot of code has been completely redone. Then I added a robust set of def mod extensions that other modders can use to control how their content interacts with Way Better Romance, along with a bunch of new Harmony Patches to apply those settings. Mostly intended for race mods that use the Humanoid Alien Races Framework, all settings can also be added to pawnkinds and HAR is not required for this mod to work. Please check out the wiki on github for instructions on using these features.
 
 ## Minor Changes from Rational Romance
-* Cleaned up patches.
 * Adjusted mood/opinion stacking for lovin' memory.
 * Changed assigning orientation to existing pawns that are already in relationships to take settings into account more instead of just defaulting to bisexual if the chosen orientation doesn't match.
 * Code optimization.
 * Added jobs to stop hookup attempts.
-* Pawns will not accept marriage proposals if their race/pawnkind does not allow spouses.
-* Pawns will not make marriage proposals if their race/pawnkind does not allow spouses. (I do not change spouse relation generation chances, since that can be done with HAR)
+* Pawns will not accept or make marriage proposals if their race/pawnkind does not allow spouses. (I do not change spouse relation generation chances, since that can be done with HAR)
 * Additional spouses/lovers are possible if ideoligion allows.
 * Does not reduce secondary lovin chance factor to 0 if partner is the wrong gender for the initiator's orientation, just makes it very low.
 * Updated a lot of code to reflect improvements/changes in the base game.
@@ -41,6 +39,7 @@ You might think this sounds very similar to Rainbeau's Rational Romance, and tha
 * Added def mod extensions so race authors can define their own sexuality settings per race; if not defined user settings apply.
 * Def mod extension added to disallow hookups and to disregard cheating considerations. Can also set hookup rate and alien love chance. (Make sure you disable the cheating thoughts with HAR as well!)
 * Def mod extension added to define age related lovin' preferences; min/max age for lovin', max age gap, etc.
+* Def mod extension added to define a custom age curve for the fertility stat.
 * Extensions can also be added to a pawnkind, which will override settings from the race.
 * Most hard coded calculations related to age have been redone to use race/pawnkind settings, if those are present. If you find any I've missed please let me know.
 * Made code to check if pawns consider an interaction cheating easier to use. Now checks all of a pawn's love partners and uses the partner's ideo and settings to determine if they think its cheating. The initiator will still only consider their ideo and settings when deciding to do the action, but partners from a different ideo can get upset about it.
