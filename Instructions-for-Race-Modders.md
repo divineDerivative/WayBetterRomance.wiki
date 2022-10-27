@@ -222,27 +222,31 @@ This is the patch I use to add settings to my race if Way Better Romance is inst
             </li>
           </value>
         </li>
-
-        <li Class="BetterRomance.BiotechSettings">
-          <maleFertilityAgeFactor>
-            <points>
-              <li>(14, 0)</li>
-              <li>(18, 1)</li>
-              <li>(50, 1)</li>
-              <li>(90, 0)</li>
-            </points>
-          </maleFertilityAgeFactor>
-          <femaleFertilityAgeFactor>
-            <points>
-              <li>(14, 0)</li>
-              <li>(20, 1)</li>
-              <li>(28, 1)</li>
-              <li>(35, 0.5)</li>
-              <li>(40, 0.1)</li>
-              <li>(45, 0.02)</li>
-              <li>(50, 0)</li>
-            </points>
-          </femaleFertilityAgeFactor>
+        <li Class="PatchOperationAddModExtension">
+          <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AeriatRace"]</xpath>
+          <value>
+            <li Class="BetterRomance.BiotechSettings">
+              <maleFertilityAgeFactor>
+                <points>
+                  <li>(14, 0)</li>
+                  <li>(18, 1)</li>
+                  <li>(50, 1)</li>
+                  <li>(90, 0)</li>
+                </points>
+              </maleFertilityAgeFactor>
+              <femaleFertilityAgeFactor>
+                <points>
+                  <li>(14, 0)</li>
+                  <li>(20, 1)</li>
+                  <li>(28, 1)</li>
+                  <li>(35, 0.5)</li>
+                  <li>(40, 0.1)</li>
+                  <li>(45, 0.02)</li>
+                  <li>(50, 0)</li>
+                </points>
+              </femaleFertilityAgeFactor>
+            </li>
+          </value>
         </li>
 
         <li Class="PatchOperationAddModExtension">
