@@ -34,6 +34,7 @@ You might think this sounds very similar to Rainbeau's Rational Romance, and tha
 * Removed anti-gay bias in LovePartnerRelationGenerationChance.
 * Some places that just grabbed the first love partner have been changed to grab the most liked partner, where that makes sense.
 * Removed a calculation that seemed designed to keep humans under age 18 from having lovers. With changes mentioned above, young pawns should only be considering other young pawns, so I don't think this additional check is necessary anymore.
+* The effect of beauty spectrum traits now goes from 0.3 to 1.6 instead of 0.3 to 2.3, and uses the beauty of both pawns to give more varied results.
 
 ## Major Changes
 * Added def mod extensions so race authors can define their own sexuality settings per race; if not defined user settings apply.
