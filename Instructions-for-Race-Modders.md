@@ -223,6 +223,33 @@ This is the patch I use to add settings to my race if Way Better Romance is inst
           </value>
         </li>
 
+<li Class="PatchOperationAddModExtension">
+					<xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AeriatRace"]</xpath>
+					<value>
+						<li Class="BetterRomance.BiotechSettings">
+							<maleFertilityAgeFactor>
+								<points>
+									<li>(23, 0)</li>
+									<li>(25, 1)</li>
+									<li>(40, 1)</li>
+									<li>(60, 0.8)</li>
+									<li>(120, 0)</li>
+								</points>
+							</maleFertilityAgeFactor>
+							<femaleFertilityAgeFactor>
+								<points>
+									<li>(23, 0)</li>
+									<li>(28, 1)</li>
+									<li>(40, 1)</li>
+									<li>(70, 0.6)</li>
+									<li>(85, 0.1)</li>
+									<li>(150, 0.02)</li>
+									<li>(180, 0)</li>
+								</points>
+							</femaleFertilityAgeFactor>
+						</li>
+					</value>
+				</li>
         <li Class="PatchOperationAddModExtension">
           <xpath>Defs/AlienRace.ThingDef_AlienRace[@Name="TWR_RaceBase"]</xpath>
           <value>
