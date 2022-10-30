@@ -2,6 +2,7 @@
 * [SYR] Individuality
 * Any versions of Rational Romance
 * Psychology
+* Non-Binary Gender
 
 ## Compatible, no interaction
 * Gender Supremacy Expanded
