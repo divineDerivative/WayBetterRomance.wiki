@@ -5,6 +5,7 @@
 
 ## Compatible, no interaction
 * Gender Supremacy Expanded
+* Identity: Dysphoria
 
 ## Compatible if you have no race mods
 
