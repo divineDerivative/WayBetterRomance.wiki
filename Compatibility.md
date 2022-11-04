@@ -1,5 +1,4 @@
 ## Incompatible
-* [SYR] Individuality
 * Any versions of Rational Romance
 * Psychology
 * Non-Binary Gender
@@ -7,6 +6,7 @@
 ## Compatible, no interaction
 * Gender Supremacy Expanded
 * Identity: Dysphoria
+* [SYR] Individuality - but only if you disable romance in that mod's settings
 
 ## Compatible if you have no race mods
 
