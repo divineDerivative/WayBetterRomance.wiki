@@ -1,8 +1,8 @@
 Romance overhaul with support for alien race mods.
 
 * Assigns all pawns a sexuality trait, gay, straight, bisexual, or asexual.
-*** This does not use a trait slot! Sexuality traits are assigned after all other traits are generated.**
-* Asexual pawns will be assigned romantic orientations with the same percentages as the regular orientation settings.
+* **This does not use a trait slot! Sexuality traits are assigned after all other traits are generated.**
+* Asexual pawns will be assigned romantic orientations with adjustable percentages..
 * Adds faithful and philanderer traits.
 * Adds 'romantic fun' as a joy type: pawns will seek out casual hookups for recreation.
 * Adds dates and hangouts as an option for 'social' joy type: pawns will ask others out on dates or hang outs for recreation.
@@ -56,9 +56,10 @@ You might think this sounds very similar to Rainbeau's Rational Romance, and tha
 
 ## Interaction with Biotech
 * Pre-empt assigning orientation traits so that user settings can be used.
+* Support for custom age based fertility curves.
+* Right click romancing now only looks at the initiator's orientation, to align with changes to regular romance attempts.
 
 ## Planned Features
-* Separate settings for the chances of the various romantic orientations for asexual pawns.
 * Might add a way for users to overwrite a race's settings, or at the very least view them somehow.
 * Pregnancy related features once we see how Biotech works out.
 * Additional activities for dates/hangouts.
