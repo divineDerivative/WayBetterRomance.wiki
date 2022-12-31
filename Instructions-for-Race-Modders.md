@@ -1,18 +1,23 @@
 There are a few sets of mod extensions that can be used to customize how your race interacts with the various features of this mod. I will list them here how they should appear in your xml, with the default values. You can simply not include a tag if you want the default value. If there's not a default value shown below, then that setting is not used without being set explicitly.
 
 ## Sexuality chances
-Custom percentages for distribution of sexuality traits. These must add up to 100, so if you use this setting you must provide values for all four sexualities. These settings are all available in the mod settings, so if a player has changed them, their settings will apply instead of the defaults shown below.
+Custom percentages for distribution of sexuality traits and romantic orientations for asexual pawns. Each set must add up to 100, so if you use this setting you must provide values for all four sexualities and/or orientations. These settings are all available in the mod settings, so if you don't include this, the player's settings will apply instead of the defaults shown below.
 ```xml
   <li Class="BetterRomance.SexualityChances">
     <asexualChance>10</asexualChance>
     <bisexualChance>50</bisexualChance>
     <gayChance>20</gayChance>
     <straightChance>20</straightChance>
+
+    <aceAroChance>10</aceAroChance>
+    <aceBiChance>50</aceBiChance>
+    <aceHomoChance>20</aceHomoChance>
+    <aceHeteroChance>20</aceHeteroChance>
   </li>
 ```
 
 ## Casual sex settings
-Set whether your race cares about cheating, if they'll participate in hookups at all, the rate of hookups and cross species lovin'. Hookup rate and alien love chance are available as mod settings, so if you don't use those the user's settings will apply. Otherwise the default value shown below will be used. Hookup rate can go up to 1000, alien love chance goes up to 100.
+Set whether your race cares about cheating, if they'll participate in hookups at all, the rate of hookups and cross species lovin'. Hookup rate and alien love chance are available as mod settings, so if you don't provide those the user's settings will apply. Otherwise the default value shown below will be used. Hookup rate can go up to 200, alien love chance goes up to 100.
 
 Hookup triggers is for the regular casual hookups. Ordered hookup triggers are used for ordering pawns to initiate a hookup. These triggers are not fully implemented yet.
 
@@ -22,11 +27,13 @@ Hookup triggers is for the regular casual hookups. Ordered hookup triggers are u
     <willDoHookup>True</willDoHookup>
     <hookupRate>100</hookupRate>
     <alienLoveChance>33</alienLoveChance>
+
     <hookupTriggers>
       <minOpinion>-5</minOpinion>
       <hasTrait>defName</hasTrait>
       <mustBeFertile>False</mustBeFertile>
     </hookupTriggers>
+
     <orderedHookupTriggers>
       <minOpinion>-5</minOpinion>
       <hasTrait>defName</hasTrait>
@@ -46,11 +53,12 @@ When calculating lovin' mtb, for instance, it will never happen at min age - 2, 
     <minAgeForSex>16</minAgeForSex>
     <maxAgeForSex>80</maxAgeForSex>
     <maxAgeGap>40</maxAgeGap>
+    <declineAtAge>30</declineAtAge>
   </li>
 ```
 
 ## Relation settings
-Set whether spouses or children are allowed. There's also settings for childbearing ages for each gender, which is mostly used in the random generation of parent/child relations. Max children desired is the number after which a female will never get a random new child. Does not effect births at all, if a pregnancy mod is used. Minimum opinion for romance attempts is also in this section.
+Set whether spouses or children are allowed. There's also settings for childbearing ages for each gender, which is mostly used in the random generation of parent/child relations. Max children desired is the number after which a female will never get a random new child. Does not effect births at all, if a pregnancy mod or Biotech is used. Minimum opinion for romance attempts is also in this section.
 
 The various pawnkind tags should only be used if childrenAllowed is false. It is used to provide a different pawnkind when generating parents. Do not use all three, only provide global, or male and female.
 
@@ -74,7 +82,7 @@ The various pawnkind tags should only be used if childrenAllowed is false. It is
 
 Notes on spouse/child allowed usage:
 
-HAR allows you to set relation chance modifiers for certain relations, but it only patches the generation chance. For children and spouses specifically, there are places the base game will generate those relations without checking generation chances, so HAR's patches do nothing to prevent them. So, if you have a race or pawnkind that should never have spouses or children, simply add the appropriate def mod extension and Another Romance Mod will patch those edge cases. Additionally, certain places where vanilla looks for a spouse relation, like trying to find another parent for a generated child, are patched to look at other love relations if spouses are not allowed.
+HAR allows you to set relation chance modifiers for certain relations, but it only patches the generation chance. For children and spouses specifically, there are places the base game will generate those relations without checking generation chances, so HAR's patches do nothing to prevent them. So, if you have a race or pawnkind that should never have spouses or children, simply add the appropriate def mod extension and Way Better Romance will patch those edge cases. Additionally, certain places where vanilla looks for a spouse relation, like trying to find another parent for a generated child, are patched to look at other love relations if spouses are not allowed.
 
 ## Love relations
 These settings go on a PawnRelationDef instead of a race/pawnkind and are really only useful if you have race specific relations. Set isLoveRelation to true if you want the relation to be considered a love relation. This will automatically make pawns in those relations want to sleep in the same bed, be eligible for breakups, and care about who the other is having sex with, ideo and settings permitting.
@@ -115,7 +123,17 @@ This currently only includes a custom fertility curve.
         <li>(50, 0)</li>
       </points>
     </femaleFertilityAgeFactor>
+    <noneFertilityAgeFactor>
+      <points>
+        <li>(14, 0)</li>
+        <li>(18, 1)</li>
+        <li>(50, 1)</li>
+        <li>(90, 0)</li>
+      </points>
+    </noneFertilityAgeFactor>
 </li>
+
+Note that HAR has this feature as well for male and female, so this setting will do nothing if I detect that it is set in HAR for those genders. None is useful for non-gendered races that are still supposed to be capable of reproduction.
 ```
 
 ## Important note!
@@ -257,6 +275,10 @@ This is the patch I use to add settings to my race if Way Better Romance is inst
               <bisexualChance>92</bisexualChance>
               <gayChance>3</gayChance>
               <straightChance>3</straightChance>
+              <aceAroChance>30</aceAroChance>
+              <aceBiChance>60</aceBiChance>
+              <aceHomoChance>5</aceHomoChance>
+              <aceHeteroChance>5</aceHeteroChance>
             </li>
           </value>
         </li>
