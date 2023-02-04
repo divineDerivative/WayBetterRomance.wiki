@@ -19,28 +19,47 @@ Custom percentages for distribution of sexuality traits and romantic orientation
 ## Casual sex settings
 Set whether your race cares about cheating, if they'll participate in hookups at all, the rate of hookups and cross species lovin'. Hookup rate and alien love chance are available as mod settings, so if you don't provide those the user's settings will apply. Otherwise the default value shown below will be used. Hookup rate can go up to 200, alien love chance goes up to 100.
 
-Hookup triggers is for the regular casual hookups. Ordered hookup triggers are used for ordering pawns to initiate a hookup. These triggers are not fully implemented yet.
+Hookup triggers is for the regular casual hookups. Ordered hookup triggers are used for ordering pawns to initiate a hookup. `forBreedingOnly` only works for ordered hookups.
 
 ```xml
   <li Class="BetterRomance.CasualSexSettings">
     <caresAboutCheating>True</caresAboutCheating>
     <willDoHookup>True</willDoHookup>
+    <canDoOrderedHookup>True</canDoOrderedHookup>
     <hookupRate>100</hookupRate>
     <alienLoveChance>33</alienLoveChance>
 
     <hookupTriggers>
       <minOpinion>-5</minOpinion>
-      <hasTrait>defName</hasTrait>
-      <mustBeFertile>False</mustBeFertile>
     </hookupTriggers>
 
     <orderedHookupTriggers>
       <minOpinion>-5</minOpinion>
-      <hasTrait>defName</hasTrait>
-      <mustBeFertile>False</mustBeFertile>
+      <forBreedingOnly>False</forBreedingOnly>
     </orderedHookupTriggers>
   </li>
 ```
+
+If you want a trait requirement for ordered hookups, you'll need to add a setting to the TraitDef specifying what races and/or pawnkinds it should apply to. You must provide at least one race or pawnkind. If the trait does not have degrees that field can be omitted.
+
+```xml
+  <li Class="BetterRomance.HookupTrait">
+    <races>
+        <li>ThingDef1</li>
+        <li>ThingDef2</li>
+    </races>
+    <pawnkinds>
+        <li>PawnkindDef1</li>
+        <li>PawnkindDef2</li>
+    </pawnkinds>
+    <degrees>
+        <li>1</li>
+        <li>-1</li>
+    </degrees>
+  </li>
+```
+
+
 
 ## Regular sex settings
 These are intended for races that do not have lifespans similar to humans. Vanilla pawns practically stop having sex at age 80, which doesn't make sense if your race lives 300 years. It also doesn't make sense that they'll never have sex before age 14 if they only live ten years.
@@ -132,9 +151,9 @@ This currently only includes a custom fertility curve.
       </points>
     </noneFertilityAgeFactor>
 </li>
+```
 
 Note that HAR has this feature as well for male and female, so this setting will do nothing if I detect that it is set in HAR for those genders. None is useful for non-gendered races that are still supposed to be capable of reproduction.
-```
 
 ## Important note!
 If a pawn has settings on both its race and its pawnkind, settings left blank on the pawnkind WILL NOT default to the race settings; the regular default value will be used. So you'll have to make sure any settings on the race that you want to be used are also present on the pawnkind.
@@ -157,6 +176,13 @@ This is the patch I use to add settings to my race if Way Better Romance is inst
             <li Class="BetterRomance.CasualSexSettings">
               <caresAboutCheating>False</caresAboutCheating>
               <willDoHookup>True</willDoHookup>
+              <hookupTriggers>
+                <minOpinion>0</minOpinion>
+              </hookupTriggers>
+              <orderedHookupTriggers>
+                <minOpinion>-5</minOpinion>
+                <forBreedingOnly>False</forBreedingOnly>
+              </orderedHookupTriggers>
             </li>
           </value>
         </li>
