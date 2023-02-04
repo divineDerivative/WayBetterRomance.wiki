@@ -1,8 +1,8 @@
 Romance overhaul with support for alien race mods.
 
-* Assigns all pawns a sexuality trait, gay, straight, bisexual, or asexual.
+* Assigns all adult pawns a sexuality trait, gay, straight, bisexual, or asexual.
 * **This does not use a trait slot! Sexuality traits are assigned after all other traits are generated.**
-* Asexual pawns will be assigned romantic orientations with adjustable percentages..
+* Asexual pawns will be assigned romantic orientations with adjustable percentages.
 * Adds faithful and philanderer traits.
 * Adds 'romantic fun' as a joy type: pawns will seek out casual hookups for recreation.
 * Adds dates and hangouts as an option for 'social' joy type: pawns will ask others out on dates or hang outs for recreation.
@@ -54,7 +54,7 @@ You might think this sounds very similar to Rainbeau's Rational Romance, and tha
 
 ## Interaction with Ideology
 * Additional spouses/lovers are possible if ideoligion allows.
-* Pawns only consider their ideoligion when deciding if an action is cheating, but partners from different ideoligions can still get upset about it.
+* Pawns only consider their ideoligion when deciding if an action is cheating, but partners from different ideoligions can still get upset about it. Those with the faithful trait will consider their partners' ideoligions.
 
 ## Interaction with Biotech
 * Pre-empt assigning orientation traits so that user settings can be used.
@@ -66,5 +66,4 @@ You might think this sounds very similar to Rainbeau's Rational Romance, and tha
 * Pregnancy related features once we see how Biotech works out.
 * Additional activities for dates/hangouts.
 * Play dates for kids.
-* Ordered hookups. Whether for breeding or recreation, the ability to directly order pawns to do lovin' will be added later. There will be various conditions that can be set via extensions to determine if a pawn is eligible for an ordered hookup.
 * Functionality for long distance relationships. When a caravan randomly contains a lover or spouse that your colonist didn't tell you about until they showed up, there should be some way to either ask them to join the colony, or use the comms console to communicate and continue the relationship.
