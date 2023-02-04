@@ -49,6 +49,8 @@ You might think this sounds very similar to Rainbeau's Rational Romance, and tha
 * Removed the gender variations based on culture from Rational Romance. I think the implementation is at odds with the current state of the game. I might add a similar feature later, but I have to think about how to handle it.
 * Asexual pawns have a stat called 'sex repulsion', which ranges from 0%-100%. Pawns with repulsion above 80% will never agree to lovin' and will only accept marriage proposals from another asexual pawn. With repulsion between 80% and 50%, they will only agree to lovin' with existing partners. Pawns with repulsion below 50% can accept hookups from anyone, but their chance of accepting scales with their repulsion. If an asexual pawn does any lovin' their thoughts about it scale with their repulsion, and can be negative. Asexual pawns will still never initiate lovin' no matter their sex repulsion.
 * Added hangouts. Basically a copy of dates, but will be used when a pawn picks a partner they're not actually romantically attracted to.
+* Pawns can be ordered to attempt a hookup, with a 20% increase to success chance.
+* Joy need can be added to prisoners and slaves to allow them to attempt hookups as recreation.
 
 ## Interaction with Ideology
 * Additional spouses/lovers are possible if ideoligion allows.
