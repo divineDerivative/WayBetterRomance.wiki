@@ -1,5 +1,7 @@
 There are a few sets of mod extensions that can be used to customize how your race interacts with the various features of this mod. I will list them here how they should appear in your xml, with the default values. You can simply not include a tag if you want the default value. If there's not a default value shown below, then that setting is not used without being set explicitly.
 
+**Note:** Anything you put on your race will override user settings, so think very carefully about adding settings that aren't important to how your race works. Setting alien love chance makes sense if your race's lore includes being xenophobic or xenophilic; otherwise, don't include it and let the user decide. For reference, user settings are available for sexuality chances, hookup rate, alien love chance, minimum opinion for romance and minimum opinion for hookup.
+
 ## Sexuality chances
 Custom percentages for distribution of sexuality traits and romantic orientations for asexual pawns. Each set must add up to 100, so if you use this setting you must provide values for all four sexualities and/or orientations. These settings are all available in the mod settings, so if you don't include this, the player's settings will apply instead of the defaults shown below.
 ```xml
