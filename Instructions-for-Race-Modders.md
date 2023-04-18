@@ -66,8 +66,9 @@ If you want a trait requirement for ordered hookups, you'll need to add a settin
 ## Regular sex settings
 These are intended for races that do not have lifespans similar to humans. Vanilla pawns practically stop having sex at age 80, which doesn't make sense if your race lives 300 years. It also doesn't make sense that they'll never have sex before age 14 if they only live ten years.
 
-In some places min age is used as an absolute, like the chance that an NPC pawn will randomly generate a love relation with a colonist, and others where it's more of a soft cap.
-When calculating lovin' mtb, for instance, it will never happen at min age - 2, becomes most frequent at min age, stays there until decline age, then becomes less frequent as max age is approached. The min age - 2 thing is me trying to keep the calculations for humans the same as vanilla while removing static numbers as much as possible. Anyways, all that is to say that if don't like my calculations, it's fairly easy to preempt them. Check the Harmony Patches part of the wiki for help with that.
+In some places min age is used as an absolute, like the chance that an NPC pawn will randomly generate a love relation with a colonist, and others where it's more of a soft cap. When calculating lovin' mtb, for instance, it will never happen at min age - 2, becomes most frequent at min age, stays there until decline age, then becomes less frequent as max age is approached. The min age - 2 thing is me trying to keep the calculations for humans the same as vanilla while removing static numbers as much as possible. Anyways, all that is to say that if you don't like my calculations, it's fairly easy to preempt them. Check the Harmony Patches part of the wiki for help with that.
+
+Min age is also used to determine if a pawn is eligible for romance attempts.
 
 ```xml
   <li Class="BetterRomance.RegularSexSettings">
