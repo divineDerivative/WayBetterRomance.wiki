@@ -122,7 +122,7 @@ If there is an ex version of this relation, include the defName. If none is prov
 ```
 
 ## Biotech Settings
-This currently only includes a custom fertility curve.
+This includes a custom fertility curve and effect of age on child birth outcomes.
 
 ```xml
   <li Class="BetterRomance.BiotechSettings">
@@ -153,10 +153,20 @@ This currently only includes a custom fertility curve.
         <li>(90, 0)</li>
       </points>
     </noneFertilityAgeFactor>
+    <ageEffectOnChildbirth>
+        <points>
+            <li>(14, 0)</li>
+            <li>(15, 0.3)</li>
+            <li>(20, 0.5)</li>
+            <li>(30, 0.5)</li>
+            <li>(40, 0.3)</li>
+            <li>(65, 0)</li>
+        </points>
+    </ageEffectOnChildbirth>
 </li>
 ```
 
-Note that HAR has this feature as well for male and female, so this setting will do nothing if I detect that it is set in HAR for those genders. None is useful for non-gendered races that are still supposed to be capable of reproduction.
+Note that HAR also has fertility curves for male and female, so this setting will do nothing if I detect that it is set in HAR for those genders. None is useful for non-gendered races that are still supposed to be capable of reproduction.
 
 ## Important note!
 If a pawn has settings on both its race and its pawnkind, settings left blank on the pawnkind WILL NOT default to the race settings; the regular default value will be used. So you'll have to make sure any settings on the race that you want to be used are also present on the pawnkind.
