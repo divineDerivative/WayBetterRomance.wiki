@@ -154,14 +154,14 @@ This includes a custom fertility curve and effect of age on child birth outcomes
       </points>
     </noneFertilityAgeFactor>
     <ageEffectOnChildbirth>
-        <points>
-            <li>(14, 0)</li>
-            <li>(15, 0.3)</li>
-            <li>(20, 0.5)</li>
-            <li>(30, 0.5)</li>
-            <li>(40, 0.3)</li>
-            <li>(65, 0)</li>
-        </points>
+      <points>
+        <li>(14, 0)</li>
+        <li>(15, 0.3)</li>
+        <li>(20, 0.5)</li>
+        <li>(30, 0.5)</li>
+        <li>(40, 0.3)</li>
+        <li>(65, 0)</li>
+      </points>
     </ageEffectOnChildbirth>
 </li>
 ```
