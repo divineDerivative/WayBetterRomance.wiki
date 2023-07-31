@@ -302,6 +302,16 @@ This is the patch I use to add settings to my race if Way Better Romance is inst
                   <li>(50, 0)</li>
                 </points>
               </femaleFertilityAgeFactor>
+              <ageEffectOnChildbirth>
+                <points>
+                  <li>(20, 0)</li>
+                  <li>(23, 0.3)</li>
+                  <li>(25, 0.5)</li>
+                  <li>(40, 0.5)</li>
+                  <li>(100, 0.3)</li>
+                  <li>(120, 0)</li>
+                </points>
+              </ageEffectOnChildbirth>
             </li>
           </value>
         </li>
