@@ -3,6 +3,8 @@
 * Psychology
 * Non-Binary Gender
 * Prisoner Recreation and Slave Recreation - Their functionality is now part of Way Better Romance, which will override whatever these mods do. I don't want people thinking the recreation mods are broken, so I've marked them as incompatible.
+* Ladies Can Flirt Too!
+* [AP] Lovin' Reworked
 
 ## Compatible, no interaction
 * Gender Supremacy Expanded
@@ -10,10 +12,16 @@
 * [SYR] Individuality - but only if you disable romance in that mod's settings
 * 1-2-3 Personalities M1
 
-## Compatible if you have no race mods
-
 ## Compatibility patches included
 * Humanoid Alien Races
-* Romance on the Rim - Mostly compatible, only issue is cheating precepts may not be respected properly. Will require more investigation but should be easy to fix.
+* Romance on the Rim
 * 1-2-3 Personalities M2
 * VSIE - Rational Trait Development
+* Children, School, and Learning - not thoroughly tested
+* Android Tiers Reforged
+* Mechanical Humanlikes
+* [AP] Skeletons, Skeletons, Skeletons!
+* No Hopeless Romance
+* Tweaks Galore
+* Vanilla Races Expanded - Highmate
+* RJW
