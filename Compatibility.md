@@ -5,6 +5,8 @@
 * Prisoner Recreation and Slave Recreation - Their functionality is now part of Way Better Romance, which will override whatever these mods do. I don't want people thinking the recreation mods are broken, so I've marked them as incompatible.
 * Ladies Can Flirt Too!
 * [AP] Lovin' Reworked
+* Everyone is Queer (Continued)
+* Less Stupid Romance Attempt (Continued)
 
 ## Compatible, no interaction
 * Gender Supremacy Expanded
