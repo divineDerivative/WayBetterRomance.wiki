@@ -109,11 +109,11 @@ Notes on spouse/child allowed usage:
 HAR allows you to set relation chance modifiers for certain relations, but it only patches the generation chance. For children and spouses specifically, there are places the base game will generate those relations without checking generation chances, so HAR's patches do nothing to prevent them. So, if you have a race or pawnkind that should never have spouses or children, simply add the appropriate def mod extension and Way Better Romance will patch those edge cases. Additionally, certain places where vanilla looks for a spouse relation, like trying to find another parent for a generated child, are patched to look at other love relations if spouses are not allowed.
 
 ## Love relations
-These settings go on a PawnRelationDef instead of a race/pawnkind and are really only useful if you have race specific relations. Set isLoveRelation to true if you want the relation to be considered a love relation. This will automatically make pawns in those relations want to sleep in the same bed, be eligible for breakups, and care about who the other is having sex with, ideo and settings permitting.
+These settings go on a PawnRelationDef instead of a race/pawnkind and are really only useful if you have race specific relationships. Set isLoveRelation to true if you want the relationship to be considered a love relation. This will automatically make pawns in those relationships want to sleep in the same bed, be eligible for breakups, and care about who the other is having sex with, ideo and settings permitting.
 
-When a pawn gets a new lover, vanilla behavior is to break up with lovers and fiances, but not spouses, assuming a new lover is not allowed by their ideoligion. So set shouldBreakForNewLover to true to have your relation treated like lover/fiance, or false to be treated like spouse.
+When a pawn gets a new lover, vanilla behavior is to break up with lovers and fiances, but not spouses, if a new lover is not allowed by their ideoligion. So set shouldBreakForNewLover to true to have your relationship treated like lover/fiance, or false to be treated like spouse.
 
-If there is an ex version of this relation, include the defName. If none is provided, ex-lover will be used when they break up.
+If there is an ex version of this relationship, include the defName. If none is provided, ex-lover will be used when they break up.
 
 ```xml
   <li Class="BetterRomance.LoveRelations">
@@ -172,11 +172,12 @@ Note that HAR also has fertility curves for male and female, so this setting wil
 
 ~~## Important note!~~
 ~~If a pawn has settings on both its race and its pawnkind, settings left blank on the pawnkind WILL NOT default to the race settings; the regular default value will be used. So you'll have to make sure any settings on the race that you want to be used are also present on the pawnkind.~~
+
 I now use an improved system that saves settings to a comp on the pawn. First race settings are copied over, then pawnkind settings, and then anything still not assigned is given default values.
 
 ## Example
 
-This is the patch I use to add settings to my race if Way Better Romance is installed. You see can in the RegularSexSettings section how I provided the full set for the queen pawnkinds, even though some of the settings are the same as the race above. At the very end, you can see that I have settings to make them almost all bisexual, but if Way Better Romance is not found, I just put the bisexual trait on everyone.
+This is the patch I use to add settings to my race if Way Better Romance is installed. At the very end, you can see that I have settings to make them almost all bisexual, but if Way Better Romance is not found, I just put the bisexual trait on everyone.
 
 ```xml
 <Patch>
@@ -217,7 +218,6 @@ This is the patch I use to add settings to my race if Way Better Romance is inst
           <xpath>Defs/PawnKindDef[@Name="TWR_QueenBase" or defName="TWR_PlayerQueen"]</xpath>
           <value>
             <li Class="BetterRomance.RegularSexSettings">
-              <minAgeForSex>20</minAgeForSex>
               <maxAgeForSex>110</maxAgeForSex>
               <maxAgeGap>80</maxAgeGap>
               <declineAtAge>80</declineAtAge>
@@ -245,12 +245,6 @@ This is the patch I use to add settings to my race if Way Better Romance is inst
             <li Class="BetterRomance.RelationSettings">
               <maxFemaleAgeToHaveChildren>150</maxFemaleAgeToHaveChildren>
               <maxMaleAgeToHaveChildren>150</maxMaleAgeToHaveChildren>
-              <spousesAllowed>False</spousesAllowed>
-              <minFemaleAgeToHaveChildren>25</minFemaleAgeToHaveChildren>
-              <usualFemaleAgeToHaveChildren>35</usualFemaleAgeToHaveChildren>
-              <minMaleAgeToHaveChildren>25</minMaleAgeToHaveChildren>
-              <usualMaleAgeToHaveChildren>35</usualMaleAgeToHaveChildren>
-              <maxChildrenDesired>15</maxChildrenDesired>
             </li>
           </value>
         </li>
@@ -261,14 +255,6 @@ This is the patch I use to add settings to my race if Way Better Romance is inst
               <childrenAllowed>False</childrenAllowed>
               <pawnKindForParentFemale>TWR_NPCQueen</pawnKindForParentFemale>
               <pawnKindForParentMale>TWR_NPCConsort</pawnKindForParentMale>
-              <maxFemaleAgeToHaveChildren>100</maxFemaleAgeToHaveChildren>
-              <maxMaleAgeToHaveChildren>100</maxMaleAgeToHaveChildren>
-              <spousesAllowed>False</spousesAllowed>
-              <minFemaleAgeToHaveChildren>25</minFemaleAgeToHaveChildren>
-              <usualFemaleAgeToHaveChildren>35</usualFemaleAgeToHaveChildren>
-              <minMaleAgeToHaveChildren>25</minMaleAgeToHaveChildren>
-              <usualMaleAgeToHaveChildren>35</usualMaleAgeToHaveChildren>
-              <maxChildrenDesired>15</maxChildrenDesired>
             </li>
           </value>
         </li>
@@ -283,7 +269,7 @@ This is the patch I use to add settings to my race if Way Better Romance is inst
           </value>
         </li>
         <li Class="PatchOperationAddModExtension">
-          <xpath>Defs/AlienRace.ThingDef_AlienRace[defName="AeriatRace"]</xpath>
+          <xpath>Defs/AlienRace.ThingDef_AlienRace[@Name="TWR_RaceBase"]</xpath>
           <value>
             <li Class="BetterRomance.BiotechSettings">
               <maleFertilityAgeFactor>
@@ -318,7 +304,6 @@ This is the patch I use to add settings to my race if Way Better Romance is inst
             </li>
           </value>
         </li>
-
         <li Class="PatchOperationAddModExtension">
           <xpath>Defs/AlienRace.ThingDef_AlienRace[@Name="TWR_RaceBase"]</xpath>
           <value>
@@ -349,6 +334,5 @@ This is the patch I use to add settings to my race if Way Better Romance is inst
       </value>
     </nomatch>
   </Operation>
-
 </Patch>
 ```
