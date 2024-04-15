@@ -6,17 +6,21 @@ There are a few sets of mod extensions that can be used to customize how your ra
 Custom percentages for distribution of sexuality traits and romantic orientations for asexual pawns. Each set must add up to 100, so if you use this setting you must provide values for all four sexualities and/or orientations. These settings are all available in the mod settings, so if you don't include this, the player's settings will apply instead of the defaults shown below.
 ```xml
   <li Class="BetterRomance.SexualityChances">
-    <asexualChance>10</asexualChance>
-    <bisexualChance>50</bisexualChance>
-    <gayChance>20</gayChance>
-    <straightChance>20</straightChance>
-
-    <aceAroChance>10</aceAroChance>
-    <aceBiChance>50</aceBiChance>
-    <aceHomoChance>20</aceHomoChance>
-    <aceHeteroChance>20</aceHeteroChance>
+    <sexual>
+      <hetero>3</hetero>
+      <homo>3</homo>
+      <bi>92</bi>
+      <none>2</none>
+    </sexual>
+    <asexual>
+      <hetero>5</hetero>
+      <homo>5</homo>
+      <bi>60</bi>
+      <none>30</none>
+    </asexual>
   </li>
 ```
+The old syntax is still valid.
 
 ## Casual sex settings
 Set whether your race cares about cheating, if they'll participate in hookups at all, the rate of hookups and cross species lovin'. Hookup rate and alien love chance are available as mod settings, so if you don't provide those the user's settings will apply. Otherwise the default value shown below will be used. Hookup rate can go up to 200, alien love chance goes up to 100.
@@ -60,8 +64,6 @@ If you want a trait requirement for ordered hookups, you'll need to add a settin
     </degrees>
   </li>
 ```
-
-
 
 ## Regular sex settings
 These are intended for races that do not have lifespans similar to humans. Vanilla pawns practically stop having sex at age 80, which doesn't make sense if your race lives 300 years. It also doesn't make sense that they'll never have sex before age 14 if they only live ten years.
@@ -168,8 +170,9 @@ This includes a custom fertility curve and effect of age on child birth outcomes
 
 Note that HAR also has fertility curves for male and female, so this setting will do nothing if I detect that it is set in HAR for those genders. None is useful for non-gendered races that are still supposed to be capable of reproduction.
 
-## Important note!
-If a pawn has settings on both its race and its pawnkind, settings left blank on the pawnkind WILL NOT default to the race settings; the regular default value will be used. So you'll have to make sure any settings on the race that you want to be used are also present on the pawnkind.
+~~## Important note!~~
+~~If a pawn has settings on both its race and its pawnkind, settings left blank on the pawnkind WILL NOT default to the race settings; the regular default value will be used. So you'll have to make sure any settings on the race that you want to be used are also present on the pawnkind.~~
+I now use an improved system that saves settings to a comp on the pawn. First race settings are copied over, then pawnkind settings, and then anything still not assigned is given default values.
 
 ## Example
 
@@ -320,14 +323,18 @@ This is the patch I use to add settings to my race if Way Better Romance is inst
           <xpath>Defs/AlienRace.ThingDef_AlienRace[@Name="TWR_RaceBase"]</xpath>
           <value>
             <li Class="BetterRomance.SexualityChances">
-              <asexualChance>2</asexualChance>
-              <bisexualChance>92</bisexualChance>
-              <gayChance>3</gayChance>
-              <straightChance>3</straightChance>
-              <aceAroChance>30</aceAroChance>
-              <aceBiChance>60</aceBiChance>
-              <aceHomoChance>5</aceHomoChance>
-              <aceHeteroChance>5</aceHeteroChance>
+              <sexual>
+                <hetero>3</hetero>
+                <homo>3</homo>
+                <bi>92</bi>
+                <none>2</none>
+              </sexual>
+              <asexual>
+                <hetero>5</hetero>
+                <homo>5</homo>
+                <bi>60</bi>
+                <none>30</none>
+              </asexual>
             </li>
           </value>
         </li>
