@@ -26,3 +26,7 @@
 * Tweaks Galore
 * Vanilla Races Expanded - Highmate
 * RJW
+* Asimov framework
+* Edges of Acceptance
+* Paniel the Automata
+* Rimder: Romance Control
