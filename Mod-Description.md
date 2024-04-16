@@ -5,7 +5,7 @@ Romance overhaul with support for alien race mods.
 * Asexual pawns will be assigned romantic orientations with adjustable percentages.
 * Adds faithful and philanderer traits.
 * Adds 'romantic fun' as a joy type: pawns will seek out casual hookups for recreation.
-* Adds dates and hangouts as an option for 'social' joy type: pawns will ask others out on dates or hang outs for recreation.
+* Adds dates and hangouts as an option for 'social' joy type: pawns will ask others out on dates or to hang out for recreation.
 * Changes some vanilla calculations to be a little more progressive. Gay people can be parents too!
 * Mod settings allow you to change the distribution of sexuality traits, rate of hookups and dates, rate of cross species lovin', and chance of cheating.
 * A whole bunch of def mod extensions for race modders to use to further customize their race.
@@ -34,7 +34,7 @@ You might think this sounds very similar to Rainbeau's Rational Romance, and tha
 * Made age gap factor in relation generation chance more forgiving.
 * Removed anti-gay bias in LovePartnerRelationGenerationChance.
 * Some places that just grabbed the first love partner have been changed to grab the most liked partner, where that makes sense.
-* Removed a calculation that seemed designed to keep humans under age 18 from having lovers. With changes mentioned above, young pawns should only be considering other young pawns, so I don't think this additional check is necessary anymore.
+* Removed a calculation that seemed designed to keep humans under age 18 from having lovers. With changes mentioned above, young pawns should mostly be considering other young pawns, so I don't think this additional check is necessary anymore.
 * The effect of beauty spectrum traits now goes from 0.3 to 1.6 instead of 0.3 to 2.3, and uses the beauty of both pawns to give more varied results.
 
 ## Major Changes
