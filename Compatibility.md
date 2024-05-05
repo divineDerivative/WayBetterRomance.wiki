@@ -14,6 +14,8 @@
 * [SYR] Individuality - but only if you disable romance in that mod's settings
 * 1-2-3 Personalities M1
 * Vanilla Social Interactions Expanded
+* Common Sense
+* SF Grim Reality
 
 ## Compatibility patches included
 * Humanoid Alien Races
