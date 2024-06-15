@@ -34,3 +34,4 @@
 * Edges of Acceptance
 * Paniel the Automata
 * Rimder: Romance Control
+* Pawnmorpher
