@@ -7,6 +7,8 @@
 * [AP] Lovin' Reworked
 * Everyone is Queer (Continued)
 * Less Stupid Romance Attempt (Continued)
+* Sexuality Traits
+* Sexuality Traits (Continued)
 
 ## Compatible, no interaction
 * Gender Supremacy Expanded
