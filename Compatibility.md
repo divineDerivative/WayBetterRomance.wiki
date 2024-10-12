@@ -38,3 +38,4 @@
 * Paniel the Automata
 * Rimder: Romance Control
 * Pawnmorpher
+* Simple Trans
