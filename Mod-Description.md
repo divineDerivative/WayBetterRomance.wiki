@@ -48,22 +48,30 @@ You might think this sounds very similar to Rainbeau's Rational Romance, and tha
 * Took out the polyamorous trait from Rational Romance. This functionality is currently provided by ideoligions, and trying to get that to work with the trait is proving to be too cumbersome. I may add it back later but will start from scratch and not use Rational Romance as a base for that.
 * Removed the gender variations based on culture from Rational Romance. I think the implementation is at odds with the current state of the game. I might add a similar feature later, but I have to think about how to handle it.
 * Asexual pawns have a stat called 'sex repulsion', which ranges from 0%-100%. Pawns with repulsion above 80% will never agree to lovin' and will only accept marriage proposals from another asexual pawn. With repulsion between 80% and 50%, they will only agree to lovin' with existing partners. Pawns with repulsion below 50% can accept hookups from anyone, but their chance of accepting scales with their repulsion. If an asexual pawn does any lovin' their thoughts about it scale with their repulsion, and can be negative. Asexual pawns will still never initiate lovin' no matter their sex repulsion.
+* Sex repulsion can be changed in dev mode.
+* Asexual pawns are also given a romantic orientation, instead of always being biromantic. If added to an existing game, anyone with the vanilla asexual trait will become aromantic.
 * Added hangouts. Basically a copy of dates, but will be used when a pawn picks a partner they're not actually romantically attracted to.
-* Pawns can be ordered to attempt a hookup, with a 20% increase to success chance.
+* Added ordered hookups. Very similar to the romance button added with Biotech, this allows you to order a pawn to ask another pawn to hook up. They can't be forced to ask someone outside of their orientation and the other party still has to agree, though there is a 20% boost to the acceptance chance.
 * Joy need can be added to prisoners and slaves to allow them to attempt hookups as recreation.
+* Non-hostile visitors can end up on the potential partner list for a hook up/date/hangout.
 
 ## Interaction with Ideology
 * Additional spouses/lovers are possible if ideoligion allows.
+* Pawns from ideoligions with the "Lovin' - Free and Approved" precept don't care about cheating or being cheated on.
 * Pawns only consider their ideoligion when deciding if an action is cheating, but partners from different ideoligions can still get upset about it. Those with the faithful trait will consider their partners' ideoligions.
+* Precepts that limit lovin' to spouses only have a chance to agree to extra-marital lovin' anyways. 1% for Horrible, 10% for Strict, 20% for Moderate, and 40% for Mild.
+* Adds a precept for no spouses, which prevents marriage.
+* Adds a lover count issue, which allows more lovers in addition to the allowed spouses.
 
 ## Interaction with Biotech
+* Pregnancy is possible from hookups, with the same chances as vanilla.
 * Pre-empt assigning orientation traits so that user settings can be used.
 * Support for custom age based fertility curves.
 * Right click romancing now only looks at the initiator's orientation, to align with changes to regular romance attempts.
+* Pawns with the Non-senescent gene will not have their sex drive reduced by age.
 
 ## Planned Features
 * Might add a way for users to overwrite a race's settings, or at the very least view them somehow.
-* Pregnancy related features once we see how Biotech works out.
 * Additional activities for dates/hangouts.
 * Play dates for kids.
 * Functionality for long distance relationships. When a caravan randomly contains a lover or spouse that your colonist didn't tell you about until they showed up, there should be some way to either ask them to join the colony, or use the comms console to communicate and continue the relationship.
